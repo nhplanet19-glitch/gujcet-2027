@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (Pinned Version) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -34,11 +34,11 @@
     };
   </script>
 
-  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, Lucide Icons -->
+  <!-- Lenis Smooth Scroll, GSAP + ScrollTrigger, Lucide Icons (All Pinned Versions) -->
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
   <style>
     :root {
@@ -46,6 +46,24 @@
       --cyan: #22d3ee;
       --violet: #818cf8;
       --amber: #fbbf24;
+      --clay-bg: linear-gradient(145deg, rgba(25, 34, 58, 0.92) 0%, rgba(12, 17, 31, 0.96) 100%);
+      --clay-shadow:
+        0 24px 48px -16px rgba(0, 0, 0, 0.85),
+        0 8px 20px -6px rgba(0, 0, 0, 0.55),
+        inset 3px 3px 9px rgba(255, 255, 255, 0.11),
+        inset -6px -7px 16px rgba(3, 5, 11, 0.78);
+      --clay-shadow-hover:
+        0 30px 58px -14px rgba(0, 0, 0, 0.9),
+        0 10px 28px -8px rgba(34, 211, 238, 0.2),
+        inset 4px 4px 11px rgba(255, 255, 255, 0.16),
+        inset -6px -7px 16px rgba(3, 5, 11, 0.8);
+      --clay-inset:
+        inset 4px 4px 10px rgba(2, 4, 10, 0.72),
+        inset -3px -3px 8px rgba(255, 255, 255, 0.06);
+      --clay-pill:
+        0 10px 22px -8px rgba(0, 0, 0, 0.7),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.16),
+        inset -3px -4px 8px rgba(3, 5, 11, 0.6);
     }
 
     html, body {
@@ -71,59 +89,166 @@
     .bg-grid {
       background-size: 48px 48px;
       background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
     }
 
-    /* Glassmorphism Cards */
+    /* Dark Claymorphism Cards (replaces flat glass while preserving dark palette) */
     .glass {
-      background: rgba(13, 18, 32, 0.65);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.7);
+      background: var(--clay-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      box-shadow: var(--clay-shadow);
     }
     .glass-hover {
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
     .glass-hover:hover {
-      border-color: rgba(34, 211, 238, 0.35);
-      box-shadow: 0 24px 60px -15px rgba(34, 211, 238, 0.12);
+      transform: translateY(-4px);
+      border-color: rgba(34, 211, 238, 0.38);
+      box-shadow: var(--clay-shadow-hover);
     }
 
-    /* 3D Tilt utility */
+    /* Claymorphic Molded Inner Tiles & Wells */
+    .clay-well {
+      background: linear-gradient(145deg, rgba(8, 12, 23, 0.92), rgba(18, 25, 44, 0.72));
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 18px;
+      box-shadow: var(--clay-inset);
+    }
+    .clay-tile {
+      background: linear-gradient(145deg, rgba(28, 38, 65, 0.78), rgba(14, 20, 36, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      box-shadow:
+        0 10px 20px -10px rgba(0, 0, 0, 0.7),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.1),
+        inset -4px -5px 10px rgba(3, 5, 11, 0.65);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+    .clay-tile:hover {
+      border-color: rgba(34, 211, 238, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Claymorphic Primary & Pill Buttons */
+    .clay-btn-cyan {
+      background: linear-gradient(145deg, #38e2fa 0%, #0ea5c6 100%);
+      color: #05070d;
+      border-radius: 16px;
+      box-shadow:
+        0 14px 28px -8px rgba(34, 211, 238, 0.48),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.55),
+        inset -4px -5px 10px rgba(6, 78, 99, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .clay-btn-cyan:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 32px -8px rgba(34, 211, 238, 0.6),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.65),
+        inset -4px -5px 10px rgba(6, 78, 99, 0.45);
+    }
+    .clay-btn-cyan:active {
+      transform: scale(0.97);
+    }
+
+    .clay-btn-violet {
+      background: linear-gradient(145deg, #9aa4ff 0%, #6366f1 100%);
+      color: #05070d;
+      border-radius: 16px;
+      box-shadow:
+        0 14px 28px -8px rgba(129, 140, 248, 0.48),
+        inset 2px 2px 6px rgba(255, 255, 255, 0.5),
+        inset -4px -5px 10px rgba(49, 46, 129, 0.45);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .clay-btn-violet:active {
+      transform: scale(0.97);
+    }
+
+    .clay-btn-ghost {
+      background: linear-gradient(145deg, rgba(28, 38, 65, 0.8), rgba(14, 20, 36, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      box-shadow: var(--clay-pill);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .clay-btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+    .clay-btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    .clay-badge {
+      box-shadow:
+        0 8px 16px -6px rgba(0, 0, 0, 0.65),
+        inset 1.5px 1.5px 4px rgba(255, 255, 255, 0.18),
+        inset -2px -3px 6px rgba(2, 4, 10, 0.55);
+    }
+
+    .clay-icon {
+      border-radius: 16px;
+      box-shadow:
+        0 10px 20px -8px rgba(0, 0, 0, 0.7),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.22),
+        inset -3px -4px 8px rgba(3, 5, 11, 0.55);
+    }
+
+    /* Floating Clay Header */
+    header.glass {
+      border-radius: 24px;
+      box-shadow:
+        0 20px 44px -14px rgba(0, 0, 0, 0.85),
+        inset 2px 2px 7px rgba(255, 255, 255, 0.12),
+        inset -4px -5px 12px rgba(3, 5, 11, 0.75);
+    }
+
+    /* 3D Tilt utility (desktop only) */
     .tilt-card {
       transform-style: preserve-3d;
-      will-change: transform;
     }
 
-    /* Custom Range Sliders */
+    /* Claymorphic Custom Range Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
-      background: rgba(255, 255, 255, 0.1);
-      height: 6px;
+      background: linear-gradient(180deg, rgba(6, 9, 18, 0.95), rgba(22, 30, 52, 0.85));
+      height: 10px;
       border-radius: 999px;
       outline: none;
+      box-shadow:
+        inset 3px 3px 6px rgba(0, 0, 0, 0.85),
+        inset -2px -2px 5px rgba(255, 255, 255, 0.08);
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
-      width: 20px;
-      height: 20px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: #22d3ee;
+      background: radial-gradient(circle at 32% 32%, #a5f3fc 0%, #22d3ee 48%, #0891b2 100%);
       cursor: pointer;
-      box-shadow: 0 0 14px rgba(34, 211, 238, 0.7);
-      border: 2px solid #05070d;
-      transition: transform 0.15s ease;
+      box-shadow:
+        0 6px 16px rgba(34, 211, 238, 0.65),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.7),
+        inset -3px -3px 6px rgba(6, 78, 99, 0.6);
+      border: 2px solid #0b101d;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.15);
+      transform: scale(1.16);
     }
     input[type="range"].slider-violet::-webkit-slider-thumb {
-      background: #818cf8;
-      box-shadow: 0 0 14px rgba(129, 140, 248, 0.7);
+      background: radial-gradient(circle at 32% 32%, #e0e7ff 0%, #818cf8 48%, #4f46e5 100%);
+      box-shadow:
+        0 6px 16px rgba(129, 140, 248, 0.65),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.65),
+        inset -3px -3px 6px rgba(49, 46, 129, 0.6);
     }
 
     /* Gradient Text */
@@ -133,16 +258,32 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* Side Rail Active Dot */
+    /* Side Rail Active Clay Dot */
+    .rail-dot {
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.6),
+        inset 1px 1px 3px rgba(255, 255, 255, 0.25),
+        inset -2px -2px 4px rgba(0, 0, 0, 0.6);
+    }
     .rail-dot.active {
-      background-color: #22d3ee;
-      transform: scale(1.4);
-      box-shadow: 0 0 12px #22d3ee;
+      background: radial-gradient(circle at 30% 30%, #a5f3fc, #22d3ee 60%, #0891b2);
+      transform: scale(1.45);
+      box-shadow:
+        0 0 14px #22d3ee,
+        inset 1.5px 1.5px 3px rgba(255, 255, 255, 0.65);
     }
     .rail-item.active .rail-label {
       color: #22d3ee;
       opacity: 1;
       transform: translateX(0);
+    }
+
+    /* Timeline Clay Dots */
+    .timeline-dot {
+      box-shadow:
+        0 6px 14px rgba(0, 0, 0, 0.7),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.28),
+        inset -2px -3px 5px rgba(0, 0, 0, 0.7);
     }
 
     /* Accordion transition */
@@ -159,6 +300,166 @@
     }
     .accordion-item.open .accordion-chevron {
       transform: rotate(180deg);
+    }
+
+    /* Masked Heading Word Reveals */
+    .word-mask {
+      display: inline-block;
+      overflow: hidden;
+      vertical-align: bottom;
+      padding-bottom: 0.08em;
+      margin-bottom: -0.08em;
+    }
+    .word-inner {
+      display: inline-block;
+    }
+
+    /* Scroll-driven Atmosphere Glow Layers (composited opacity only) */
+    .atmo-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    #glow-cyan {
+      opacity: 1;
+      background:
+        radial-gradient(65% 50% at 20% 15%, rgba(34, 211, 238, 0.11), transparent 70%),
+        radial-gradient(50% 45% at 85% 75%, rgba(34, 211, 238, 0.07), transparent 70%);
+    }
+    #glow-violet {
+      background:
+        radial-gradient(65% 55% at 80% 25%, rgba(129, 140, 248, 0.13), transparent 70%),
+        radial-gradient(55% 45% at 15% 80%, rgba(129, 140, 248, 0.08), transparent 70%);
+    }
+    #glow-amber {
+      background:
+        radial-gradient(65% 55% at 50% 25%, rgba(251, 191, 36, 0.11), transparent 70%),
+        radial-gradient(55% 45% at 80% 85%, rgba(34, 211, 238, 0.07), transparent 70%);
+    }
+
+    /* Desktop Scrollytelling Layouts (Active only >=768px & no reduced motion) */
+    body.scrolly-desktop #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5.5rem;
+      padding-bottom: 2.5rem;
+    }
+    body.scrolly-desktop #hero-title-group {
+      will-change: transform, opacity, filter;
+    }
+    body.scrolly-desktop #hero-countdowns {
+      will-change: transform;
+    }
+
+    body.scrolly-desktop #timeline {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5.5rem;
+      padding-bottom: 3rem;
+    }
+    body.scrolly-desktop #timeline-viewport {
+      padding-left: 0;
+      overflow: hidden;
+      padding-top: 1.5rem;
+      padding-bottom: 2rem;
+      margin-left: -0.5rem;
+      margin-right: -0.5rem;
+      padding-right: 0.5rem;
+    }
+    body.scrolly-desktop #timeline-track-v,
+    body.scrolly-desktop #timeline-progress {
+      display: none;
+    }
+    body.scrolly-desktop #timeline-cards {
+      display: flex;
+      flex-direction: row;
+      gap: 2rem;
+      width: max-content;
+      padding-top: 2.25rem;
+      padding-left: 1rem;
+      padding-right: 32vw;
+      position: relative;
+      will-change: transform;
+    }
+    body.scrolly-desktop #timeline-cards > * + * {
+      margin-top: 0;
+    }
+    body.scrolly-desktop #timeline-line-h-base {
+      display: block;
+      position: absolute;
+      top: 0.5rem;
+      left: 2rem;
+      right: 34vw;
+      height: 4px;
+      background: rgba(10, 14, 26, 0.9);
+      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.8), inset -1px -1px 2px rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+    }
+    body.scrolly-desktop #timeline-progress-h {
+      display: block;
+      position: absolute;
+      top: 0.5rem;
+      left: 2rem;
+      right: 34vw;
+      height: 4px;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(to right, #22d3ee, #818cf8, #fbbf24);
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.85);
+      will-change: transform;
+    }
+    body.scrolly-desktop .timeline-card {
+      width: 360px;
+      flex-shrink: 0;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+    }
+    body.scrolly-desktop .timeline-card .timeline-dot {
+      left: 1.5rem;
+      top: -2.2rem;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    body.scrolly-desktop .timeline-card.tl-active {
+      opacity: 1;
+      transform: scale(1.04) translateY(-6px);
+      border-color: rgba(34, 211, 238, 0.55);
+      box-shadow:
+        0 32px 64px -16px rgba(0, 0, 0, 0.9),
+        0 12px 32px -10px rgba(34, 211, 238, 0.3),
+        inset 4px 4px 12px rgba(255, 255, 255, 0.16),
+        inset -6px -7px 16px rgba(3, 5, 11, 0.82);
+    }
+    body.scrolly-desktop .timeline-card.tl-active .timeline-dot {
+      transform: scale(1.45);
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.95), inset 2px 2px 4px rgba(255, 255, 255, 0.6);
+    }
+    body.scrolly-desktop .timeline-card.tl-past {
+      opacity: 0.36;
+      transform: scale(0.94);
+    }
+    body.scrolly-desktop .timeline-card.tl-future {
+      opacity: 0.52;
+      transform: scale(0.96);
+    }
+
+    body.scrolly-desktop #pattern {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 5.5rem;
+      padding-bottom: 3rem;
+    }
+    body.scrolly-desktop #pattern-papers {
+      perspective: 1100px;
+    }
+    body.scrolly-desktop #arena-grid {
+      perspective: 1100px;
     }
 
     /* Custom Scrollbar */
@@ -179,9 +480,16 @@
 </head>
 <body class="bg-obsidian bg-grid text-slate-200 selection:bg-cyanGlow/30 selection:text-cyan-200 relative">
 
-  <!-- Top Reading Progress Bar -->
-  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-white/5">
-    <div id="reading-progress" class="h-full w-0 bg-gradient-to-r from-cyanGlow via-violetGlow to-amberGlow shadow-[0_0_12px_rgba(34,211,238,0.8)]"></div>
+  <!-- Top Reading Progress Bar (60fps scaleX) -->
+  <div class="fixed top-0 left-0 right-0 h-[4px] z-50 bg-white/5">
+    <div id="reading-progress" class="h-full w-full origin-left scale-x-0 bg-gradient-to-r from-cyanGlow via-violetGlow to-amberGlow shadow-[0_0_12px_rgba(34,211,238,0.8)] rounded-r-full"></div>
+  </div>
+
+  <!-- Scroll-Driven Atmospheric Glow Shift (Cyan -> Violet -> Amber) -->
+  <div id="scroll-atmosphere" class="fixed inset-0 pointer-events-none overflow-hidden -z-20">
+    <div id="glow-cyan" class="atmo-layer"></div>
+    <div id="glow-violet" class="atmo-layer"></div>
+    <div id="glow-amber" class="atmo-layer"></div>
   </div>
 
   <!-- Ambient Parallax Orbs -->
@@ -192,34 +500,34 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass px-4 py-3 rounded-xl border-cyanGlow/40 flex items-center gap-3 shadow-2xl">
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 glass px-4 py-3 rounded-2xl border-cyanGlow/40 flex items-center gap-3 shadow-2xl">
     <i data-lucide="check-circle-2" class="w-5 h-5 text-cyanGlow"></i>
     <span id="toast-msg" class="text-sm font-medium text-white">Action completed</span>
   </div>
 
   <!-- Floating Top Navigation Bar -->
-  <header class="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-6xl glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+  <header class="fixed top-3 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-6xl glass px-4 sm:px-6 py-3 flex items-center justify-between">
     <a href="#hero" data-scroll-to="#hero" class="flex items-center gap-2.5 group">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyanGlow to-violetGlow flex items-center justify-center text-obsidian font-display font-bold text-sm shadow-lg shadow-cyanGlow/20">
+      <div class="clay-icon w-9 h-9 rounded-xl bg-gradient-to-br from-cyanGlow to-violetGlow flex items-center justify-center text-obsidian font-display font-bold text-sm">
         G27
       </div>
       <div>
         <span class="font-display font-bold text-white tracking-tight text-sm sm:text-base">GUJCET <span class="text-cyanGlow">2027</span></span>
-        <span class="hidden sm:inline-block text-[11px] font-mono text-slate-400 ml-2 px-2 py-0.5 rounded-full bg-white/5 border border-white/10">MASTER BLUEPRINT</span>
+        <span class="clay-badge hidden sm:inline-block text-[11px] font-mono text-slate-300 ml-2 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10">MASTER BLUEPRINT</span>
       </div>
     </a>
 
     <nav class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-300">
-      <a href="#timeline" data-scroll-to="#timeline" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">Dates</a>
-      <a href="#checklist" data-scroll-to="#checklist" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">Form Guide</a>
-      <a href="#resizer" data-scroll-to="#resizer" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">Resizer Tool</a>
-      <a href="#merit" data-scroll-to="#merit" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">50:50 Calc</a>
-      <a href="#colleges" data-scroll-to="#colleges" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">Colleges</a>
-      <a href="#arena" data-scroll-to="#arena" class="px-3 py-1.5 rounded-lg hover:bg-white/5 hover:text-cyanGlow transition">vs JEE</a>
+      <a href="#timeline" data-scroll-to="#timeline" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">Dates</a>
+      <a href="#checklist" data-scroll-to="#checklist" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">Form Guide</a>
+      <a href="#resizer" data-scroll-to="#resizer" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">Resizer Tool</a>
+      <a href="#merit" data-scroll-to="#merit" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">50:50 Calc</a>
+      <a href="#colleges" data-scroll-to="#colleges" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">Colleges</a>
+      <a href="#arena" data-scroll-to="#arena" class="px-3 py-1.5 rounded-xl hover:bg-white/5 hover:text-cyanGlow transition">vs JEE</a>
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href="#resizer" data-scroll-to="#resizer" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-cyanGlow text-obsidian hover:bg-cyan-300 transition shadow-lg shadow-cyanGlow/20 flex items-center gap-1.5">
+      <a href="#resizer" data-scroll-to="#resizer" class="clay-btn-cyan text-xs font-semibold px-3.5 py-2 flex items-center gap-1.5">
         <i data-lucide="image" class="w-3.5 h-3.5"></i>
         <span>5–50 KB Tool</span>
       </a>
@@ -230,43 +538,43 @@
   <aside id="side-rail" class="hidden xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-end">
     <button data-scroll-to="#hero" data-section="hero" class="rail-item active group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Overview</span>
-      <span class="rail-dot active w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot active w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#timeline" data-section="timeline" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Dates</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#checklist" data-section="checklist" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Form Guide</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#resizer" data-section="resizer" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Resizer</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#pattern" data-section="pattern" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Pattern</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#merit" data-section="merit" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">50:50 Calc</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#colleges" data-section="colleges" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Colleges</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#reality" data-section="reality" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Reality</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#arena" data-section="arena" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">vs JEE</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
     <button data-scroll-to="#tips" data-section="tips" class="rail-item group flex items-center gap-3 cursor-pointer">
       <span class="rail-label text-[11px] font-mono uppercase tracking-wider text-slate-400 opacity-0 group-hover:opacity-100 translate-x-2 group-hover:translate-x-0 transition-all">Pro Tips</span>
-      <span class="rail-dot w-2.5 h-2.5 rounded-full bg-slate-600 transition-all"></span>
+      <span class="rail-dot w-3 h-3 rounded-full bg-slate-600 transition-all"></span>
     </button>
   </aside>
 
@@ -275,8 +583,8 @@
 
     <!-- ==================== 1. HERO SECTION ==================== -->
     <section id="hero" class="relative pt-6 sm:pt-12">
-      <div class="text-center max-w-4xl mx-auto">
-        <div class="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass border-cyanGlow/30 text-xs font-mono text-cyanGlow mb-6">
+      <div id="hero-title-group" class="text-center max-w-4xl mx-auto">
+        <div class="hero-stagger clay-badge inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border-cyanGlow/30 text-xs font-mono text-cyanGlow mb-6">
           <span class="w-2 h-2 rounded-full bg-cyanGlow animate-pulse"></span>
           <span>GUJARAT ENGINEERING ADMISSIONS • ACPC 2027</span>
         </div>
@@ -292,18 +600,18 @@
 
         <!-- Quick Stat Badges -->
         <div class="hero-stagger flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12">
-          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-slate-200 border-white/10">₹350 Fee</span>
-          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-cyanGlow border-cyanGlow/25">120 Marks</span>
-          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-violetGlow border-violetGlow/25">50:50 Merit</span>
-          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-amberGlow border-amberGlow/25">Class 12 Only</span>
-          <span class="px-3.5 py-1.5 rounded-xl glass text-xs sm:text-sm font-mono text-emerald-400 border-emerald-400/25">Bharuch Center Available</span>
+          <span class="clay-badge px-4 py-2 rounded-2xl glass text-xs sm:text-sm font-mono text-slate-200 border-white/10">₹350 Fee</span>
+          <span class="clay-badge px-4 py-2 rounded-2xl glass text-xs sm:text-sm font-mono text-cyanGlow border-cyanGlow/25">120 Marks</span>
+          <span class="clay-badge px-4 py-2 rounded-2xl glass text-xs sm:text-sm font-mono text-violetGlow border-violetGlow/25">50:50 Merit</span>
+          <span class="clay-badge px-4 py-2 rounded-2xl glass text-xs sm:text-sm font-mono text-amberGlow border-amberGlow/25">Class 12 Only</span>
+          <span class="clay-badge px-4 py-2 rounded-2xl glass text-xs sm:text-sm font-mono text-emerald-400 border-emerald-400/25">Bharuch Center Available</span>
         </div>
       </div>
 
       <!-- Dual Live Countdowns -->
-      <div class="hero-stagger grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+      <div id="hero-countdowns" class="hero-stagger grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto w-full">
         <!-- Registration Deadline Countdown -->
-        <div class="glass glass-hover tilt-card rounded-2xl p-6 relative overflow-hidden border-amberGlow/25">
+        <div class="glass glass-hover tilt-card p-6 relative overflow-hidden border-amberGlow/25">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <i data-lucide="alert-circle" class="w-4 h-4 text-amberGlow"></i>
@@ -311,17 +619,17 @@
             </div>
             <span class="text-xs font-mono text-slate-400">30 Dec 2026</span>
           </div>
-          <div id="cd-reg" class="grid grid-cols-4 gap-2 text-center font-mono">
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-amberGlow" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
+          <div id="cd-reg" class="grid grid-cols-4 gap-2.5 text-center font-mono">
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-amberGlow" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
           </div>
           <p class="text-xs text-slate-400 mt-4">Pro tip: Fill 2–3 days early to avoid last-minute server crashes.</p>
         </div>
 
         <!-- Exam Day Countdown -->
-        <div class="glass glass-hover tilt-card rounded-2xl p-6 relative overflow-hidden border-cyanGlow/25">
+        <div class="glass glass-hover tilt-card p-6 relative overflow-hidden border-cyanGlow/25">
           <div class="flex items-center justify-between mb-4">
             <div class="flex items-center gap-2">
               <i data-lucide="calendar-clock" class="w-4 h-4 text-cyanGlow"></i>
@@ -329,18 +637,18 @@
             </div>
             <span class="text-xs font-mono text-slate-400">28 Mar 2027 • 10 AM</span>
           </div>
-          <div id="cd-exam" class="grid grid-cols-4 gap-2 text-center font-mono">
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
-            <div class="bg-white/5 rounded-xl py-3"><div class="text-2xl sm:text-3xl font-bold text-cyanGlow" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
+          <div id="cd-exam" class="grid grid-cols-4 gap-2.5 text-center font-mono">
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="d">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Days</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="h">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Hrs</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-white" data-unit="m">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Min</div></div>
+            <div class="clay-well py-3"><div class="text-2xl sm:text-3xl font-bold text-cyanGlow" data-unit="s">--</div><div class="text-[10px] text-slate-400 uppercase mt-1">Sec</div></div>
           </div>
           <p class="text-xs text-slate-400 mt-4">Offline Pen &amp; Paper OMR • 10:00 AM – 1:00 PM • Bharuch Center.</p>
         </div>
       </div>
 
       <!-- Scroll Cue -->
-      <div class="hero-stagger flex justify-center mt-14">
+      <div id="hero-scroll-cue" class="hero-stagger flex justify-center mt-14">
         <button data-scroll-to="#timeline" class="flex flex-col items-center gap-2 text-xs font-mono text-slate-400 hover:text-cyanGlow transition cursor-pointer">
           <span>SCROLL TO EXPLORE</span>
           <i data-lucide="chevrons-down" class="w-4 h-4 animate-bounce"></i>
@@ -350,24 +658,28 @@
 
     <!-- ==================== 2. INTERACTIVE TIMELINE ==================== -->
     <section id="timeline" class="reveal-section">
-      <div class="mb-12">
+      <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">01 / Schedule</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Saari Important Dates</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Saari Important Dates</h2>
         <p class="text-slate-400 mt-2 max-w-2xl">Registration se lekar ACPC counselling tak ka complete roadmap.</p>
       </div>
 
-      <div class="relative pl-8 sm:pl-12">
-        <!-- Base Track -->
-        <div class="absolute left-3 sm:left-5 top-2 bottom-2 w-[2px] bg-white/10 rounded-full"></div>
-        <!-- Scroll-Scrubbed Active Line -->
-        <div id="timeline-progress" class="absolute left-3 sm:left-5 top-2 w-[2px] h-0 bg-gradient-to-b from-cyanGlow via-violetGlow to-amberGlow rounded-full shadow-[0_0_12px_rgba(34,211,238,0.8)]"></div>
+      <div id="timeline-viewport" class="relative pl-8 sm:pl-12">
+        <!-- Base Track (Vertical / Mobile) -->
+        <div id="timeline-track-v" class="absolute left-3 sm:left-5 top-2 bottom-2 w-[4px] bg-white/10 rounded-full"></div>
+        <!-- Scroll-Scrubbed Active Line (Vertical / Mobile, scaleY) -->
+        <div id="timeline-progress" class="absolute left-3 sm:left-5 top-2 bottom-2 w-[4px] origin-top scale-y-0 bg-gradient-to-b from-cyanGlow via-violetGlow to-amberGlow rounded-full shadow-[0_0_12px_rgba(34,211,238,0.8)]"></div>
 
-        <div class="space-y-6">
+        <div id="timeline-cards" class="space-y-6">
+          <!-- Horizontal Track Lines (Desktop Scrollytelling only) -->
+          <div id="timeline-line-h-base" class="hidden"></div>
+          <div id="timeline-progress-h" class="hidden"></div>
+
           <!-- Event 1 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-cyanGlow shadow-[0_0_10px_#22d3ee]"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-cyanGlow"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">16 December 2026</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">16 December 2026</span>
               <span class="text-xs font-mono text-emerald-400">LIVE NOW</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">Registration Starts</h3>
@@ -375,10 +687,10 @@
           </div>
 
           <!-- Event 2 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative border-amberGlow/30">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-amberGlow shadow-[0_0_10px_#fbbf24]"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative border-amberGlow/30">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-amberGlow"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-amberGlow/15 text-amberGlow border border-amberGlow/30">30 December 2026</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-amberGlow/15 text-amberGlow border border-amberGlow/30">30 December 2026</span>
               <span class="text-xs font-mono text-amberGlow">DEADLINE</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">Last Date for Form &amp; ₹350 Fee</h3>
@@ -386,20 +698,20 @@
           </div>
 
           <!-- Event 3 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-violetGlow"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-violetGlow"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-violetGlow/15 text-violetGlow border border-violetGlow/30">Mid-March 2027</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-violetGlow/15 text-violetGlow border border-violetGlow/30">Mid-March 2027</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">Admit Card Release</h3>
             <p class="text-sm text-slate-400 mt-1">Hall ticket online download hoga with exact exam center address &amp; reporting time.</p>
           </div>
 
           <!-- Event 4 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative border-cyanGlow/30">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-cyanGlow shadow-[0_0_10px_#22d3ee]"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative border-cyanGlow/30">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-cyanGlow"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">28 March 2027</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">28 March 2027</span>
               <span class="text-xs font-mono text-cyanGlow">10:00 AM – 1:00 PM</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">GUJCET 2027 Exam Day</h3>
@@ -407,20 +719,20 @@
           </div>
 
           <!-- Event 5 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-slate-500"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-slate-500"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-white/10 text-slate-300">May 2027 (Tentative)</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-white/10 text-slate-300">May 2027 (Tentative)</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">Result Declaration</h3>
             <p class="text-sm text-slate-400 mt-1">GUJCET marksheet aur percentile online release hogi.</p>
           </div>
 
           <!-- Event 6 -->
-          <div class="timeline-card glass glass-hover rounded-2xl p-5 sm:p-6 relative">
-            <span class="absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-emerald-400"></span>
+          <div class="timeline-card glass glass-hover p-5 sm:p-6 relative">
+            <span class="timeline-dot absolute -left-[29px] sm:-left-[37px] top-7 w-4 h-4 rounded-full bg-obsidian border-2 border-emerald-400"></span>
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="font-mono text-xs px-2.5 py-1 rounded-lg bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">May – July 2027</span>
+              <span class="clay-badge font-mono text-xs px-3 py-1 rounded-xl bg-emerald-400/15 text-emerald-400 border border-emerald-400/30">May – July 2027</span>
             </div>
             <h3 class="font-display text-lg font-bold text-white">ACPC Counselling</h3>
             <p class="text-sm text-slate-400 mt-1">50:50 Board + GUJCET merit rank ke basis par choice filling aur college seat allotment.</p>
@@ -433,13 +745,13 @@
     <section id="checklist" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">02 / Registration</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Form-Filling Checklist &amp; 5-Step Guide</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Form-Filling Checklist &amp; 5-Step Guide</h2>
         <p class="text-slate-400 mt-2">Pehle yeh 5 cheezein ready rakho (progress auto-save hoti hai), phir 5 steps follow karo.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <!-- Left: Interactive 5 Essentials Checklist -->
-        <div class="lg:col-span-5 glass rounded-2xl p-6 flex flex-col justify-between">
+        <div class="lg:col-span-5 glass p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-6">
               <div>
@@ -447,7 +759,7 @@
                 <p class="text-xs text-slate-400 mt-0.5">Click items to check them off</p>
               </div>
               <!-- SVG Progress Ring -->
-              <div class="relative w-14 h-14 flex items-center justify-center">
+              <div class="clay-well relative w-16 h-16 rounded-full flex items-center justify-center">
                 <svg class="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
                   <circle cx="28" cy="28" r="23" stroke="rgba(255,255,255,0.08)" stroke-width="5" fill="none" />
                   <circle id="checklist-ring" cx="28" cy="28" r="23" stroke="#22d3ee" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="144.5" class="transition-all duration-500" />
@@ -457,7 +769,7 @@
             </div>
 
             <div id="essentials-list" class="space-y-3">
-              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition">
+              <label class="clay-tile flex items-start gap-3 p-3.5 cursor-pointer">
                 <input type="checkbox" data-check-id="doc1" class="mt-1 w-4 h-4 accent-cyanGlow rounded cursor-pointer" />
                 <div class="text-sm">
                   <div class="font-medium text-white">Photo &amp; Signature</div>
@@ -465,7 +777,7 @@
                 </div>
               </label>
 
-              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition">
+              <label class="clay-tile flex items-start gap-3 p-3.5 cursor-pointer">
                 <input type="checkbox" data-check-id="doc2" class="mt-1 w-4 h-4 accent-cyanGlow rounded cursor-pointer" />
                 <div class="text-sm">
                   <div class="font-medium text-white">Aadhaar Card Number</div>
@@ -473,7 +785,7 @@
                 </div>
               </label>
 
-              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition">
+              <label class="clay-tile flex items-start gap-3 p-3.5 cursor-pointer">
                 <input type="checkbox" data-check-id="doc3" class="mt-1 w-4 h-4 accent-cyanGlow rounded cursor-pointer" />
                 <div class="text-sm">
                   <div class="font-medium text-white">School Details</div>
@@ -481,7 +793,7 @@
                 </div>
               </label>
 
-              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition">
+              <label class="clay-tile flex items-start gap-3 p-3.5 cursor-pointer">
                 <input type="checkbox" data-check-id="doc4" class="mt-1 w-4 h-4 accent-cyanGlow rounded cursor-pointer" />
                 <div class="text-sm">
                   <div class="font-medium text-white">Active Mobile No. &amp; Email ID</div>
@@ -489,7 +801,7 @@
                 </div>
               </label>
 
-              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/5 cursor-pointer transition">
+              <label class="clay-tile flex items-start gap-3 p-3.5 cursor-pointer">
                 <input type="checkbox" data-check-id="doc5" class="mt-1 w-4 h-4 accent-cyanGlow rounded cursor-pointer" />
                 <div class="text-sm">
                   <div class="font-medium text-white">₹350 Fee Payment</div>
@@ -499,83 +811,83 @@
             </div>
           </div>
 
-          <button id="reset-checklist" class="mt-5 text-xs font-mono text-slate-400 hover:text-cyanGlow transition self-start cursor-pointer">
+          <button id="reset-checklist" class="clay-btn-ghost mt-5 px-3.5 py-2 text-xs font-mono text-slate-300 hover:text-cyanGlow transition self-start cursor-pointer">
             ↺ Reset Checklist
           </button>
         </div>
 
         <!-- Right: 5-Step Walkthrough Accordion -->
-        <div class="lg:col-span-7 space-y-3">
-          <div class="accordion-item open glass rounded-2xl overflow-hidden">
+        <div class="lg:col-span-7 space-y-3.5">
+          <div class="accordion-item open glass overflow-hidden">
             <button class="accordion-trigger w-full p-5 flex items-center justify-between text-left cursor-pointer">
               <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-lg bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">01</span>
+                <span class="clay-icon w-9 h-9 bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">01</span>
                 <span class="font-display font-semibold text-white">Portal Open &amp; New Candidate Registration</span>
               </div>
               <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
             </button>
             <div class="accordion-content">
-              <div class="accordion-inner px-5 pb-5 pl-[66px] text-sm text-slate-400">
+              <div class="accordion-inner px-5 pb-5 pl-[70px] text-sm text-slate-400">
                 Browser mein <span class="font-mono text-cyanGlow">gujcet.gseb.org</span> kholo aur <strong>New Candidate Registration</strong> par click karo.
               </div>
             </div>
           </div>
 
-          <div class="accordion-item glass rounded-2xl overflow-hidden">
+          <div class="accordion-item glass overflow-hidden">
             <button class="accordion-trigger w-full p-5 flex items-center justify-between text-left cursor-pointer">
               <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-lg bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">02</span>
+                <span class="clay-icon w-9 h-9 bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">02</span>
                 <span class="font-display font-semibold text-white">Exact Name Entry &amp; OTP Verification</span>
               </div>
               <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
             </button>
             <div class="accordion-content">
-              <div class="accordion-inner px-5 pb-5 pl-[66px] text-sm text-slate-400">
+              <div class="accordion-inner px-5 pb-5 pl-[70px] text-sm text-slate-400">
                 Surname, Name, aur Father's Name bilkul <strong>10th marksheet</strong> ke hisaab se dalo (spelling mismatch mat hone dena). Password set karo aur Mobile OTP verify karo.
               </div>
             </div>
           </div>
 
-          <div class="accordion-item glass rounded-2xl overflow-hidden">
+          <div class="accordion-item glass overflow-hidden">
             <button class="accordion-trigger w-full p-5 flex items-center justify-between text-left cursor-pointer">
               <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-lg bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">03</span>
+                <span class="clay-icon w-9 h-9 bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">03</span>
                 <span class="font-display font-semibold text-white">Login &amp; ₹350 Fee Payment (SBIePay)</span>
               </div>
               <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
             </button>
             <div class="accordion-content">
-              <div class="accordion-inner px-5 pb-5 pl-[66px] text-sm text-slate-400">
+              <div class="accordion-inner px-5 pb-5 pl-[70px] text-sm text-slate-400">
                 Apne credentials se login karo aur <strong>SBIePay</strong> gateway ke through ₹350 fee pay karo (UPI sabse fast hai). Payment receipt save kar lena.
               </div>
             </div>
           </div>
 
-          <div class="accordion-item glass rounded-2xl overflow-hidden">
+          <div class="accordion-item glass overflow-hidden">
             <button class="accordion-trigger w-full p-5 flex items-center justify-between text-left cursor-pointer">
               <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-lg bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">04</span>
+                <span class="clay-icon w-9 h-9 bg-cyanGlow/15 text-cyanGlow font-mono font-bold text-sm flex items-center justify-center">04</span>
                 <span class="font-display font-semibold text-white">Form Fill-up (Group A &amp; Bharuch Center)</span>
               </div>
               <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
             </button>
             <div class="accordion-content">
-              <div class="accordion-inner px-5 pb-5 pl-[66px] text-sm text-slate-400">
+              <div class="accordion-inner px-5 pb-5 pl-[70px] text-sm text-slate-400">
                 Personal details, Board (<strong>CBSE</strong>), <strong>Group A (PCM)</strong>, aur Exam Center (<strong>Bharuch</strong>) carefully select karo.
               </div>
             </div>
           </div>
 
-          <div class="accordion-item glass rounded-2xl overflow-hidden">
+          <div class="accordion-item glass overflow-hidden">
             <button class="accordion-trigger w-full p-5 flex items-center justify-between text-left cursor-pointer">
               <div class="flex items-center gap-3.5">
-                <span class="w-8 h-8 rounded-lg bg-emerald-400/15 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">05</span>
+                <span class="clay-icon w-9 h-9 bg-emerald-400/15 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center">05</span>
                 <span class="font-display font-semibold text-white">Upload, Verify &amp; Final Submit</span>
               </div>
               <i data-lucide="chevron-down" class="accordion-chevron w-5 h-5 text-slate-400 transition-transform duration-300"></i>
             </button>
             <div class="accordion-content">
-              <div class="accordion-inner px-5 pb-5 pl-[66px] text-sm text-slate-400">
+              <div class="accordion-inner px-5 pb-5 pl-[70px] text-sm text-slate-400">
                 Resized Photo &amp; Signature (5–50 KB) upload karo. Ek baar saari details cross-check karke <strong>Final Submit</strong> kar do aur confirmation PDF save kar lo.
               </div>
             </div>
@@ -588,12 +900,12 @@
     <section id="resizer" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">03 / Built-in Utility</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Offline Photo &amp; Signature Resizer (5–50 KB)</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Offline Photo &amp; Signature Resizer (5–50 KB)</h2>
         <p class="text-slate-400 mt-2">100% browser-based (HTML5 Canvas) — tumhari photo kahin upload nahi hoti. Aim for <span class="text-cyanGlow font-mono">25–35 KB</span> sweet spot.</p>
       </div>
 
       <!-- Specs Table -->
-      <div class="glass rounded-2xl overflow-hidden mb-6">
+      <div class="glass overflow-hidden mb-6">
         <div class="overflow-x-auto">
           <table class="w-full text-left text-sm">
             <thead class="bg-white/5 font-mono text-xs uppercase text-slate-300">
@@ -630,22 +942,22 @@
       </div>
 
       <!-- Interactive Canvas Compressor -->
-      <div class="glass rounded-2xl p-6 sm:p-8 border-cyanGlow/20">
+      <div class="glass p-6 sm:p-8 border-cyanGlow/20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <!-- Controls -->
           <div class="lg:col-span-7 space-y-5">
             <!-- Preset Selector -->
             <div class="flex gap-3">
-              <button id="preset-photo" class="flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-cyanGlow text-obsidian font-semibold transition cursor-pointer">
+              <button id="preset-photo" class="clay-btn-cyan flex-1 py-2.5 px-4 font-semibold text-sm cursor-pointer">
                 Passport Photo (300×380)
               </button>
-              <button id="preset-sign" class="flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">
+              <button id="preset-sign" class="clay-btn-ghost flex-1 py-2.5 px-4 font-medium text-sm text-slate-300 hover:text-white cursor-pointer">
                 Signature (300×120)
               </button>
             </div>
 
             <!-- Drag & Drop Zone -->
-            <div id="drop-zone" class="border-2 border-dashed border-white/15 hover:border-cyanGlow/60 rounded-2xl p-8 text-center transition cursor-pointer bg-white/[0.02]">
+            <div id="drop-zone" class="clay-well border-2 border-dashed border-white/15 hover:border-cyanGlow/60 rounded-3xl p-8 text-center transition cursor-pointer">
               <input id="file-input" type="file" accept="image/*" class="hidden" />
               <i data-lucide="upload-cloud" class="w-10 h-10 text-cyanGlow mx-auto mb-3"></i>
               <p class="text-sm font-medium text-white">Click to upload or drag &amp; drop your image</p>
@@ -663,19 +975,19 @@
           </div>
 
           <!-- Live Preview & Download -->
-          <div class="lg:col-span-5 glass rounded-2xl p-5 flex flex-col items-center justify-center min-h-[260px] text-center">
+          <div class="lg:col-span-5 clay-well rounded-3xl p-5 flex flex-col items-center justify-center min-h-[260px] text-center">
             <div id="preview-placeholder" class="text-slate-500 text-sm">
               <i data-lucide="image" class="w-10 h-10 mx-auto mb-2 opacity-40"></i>
               <p>Processed preview &amp; exact KB size will appear here</p>
             </div>
 
             <div id="preview-container" class="hidden w-full flex flex-col items-center">
-              <img id="preview-img" alt="Resized preview" class="max-h-40 rounded-lg border border-white/15 shadow-lg mb-4 object-contain bg-white" />
+              <img id="preview-img" alt="Resized preview" class="max-h-40 rounded-2xl border border-white/15 shadow-lg mb-4 object-contain bg-white" />
               <div class="flex items-center gap-2 mb-4">
                 <span class="text-xs font-mono text-slate-400">Output Size:</span>
-                <span id="output-kb" class="font-mono text-sm font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">-- KB</span>
+                <span id="output-kb" class="clay-badge font-mono text-sm font-bold px-3 py-0.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">-- KB</span>
               </div>
-              <a id="download-btn" download="gujcet_photo.jpg" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyanGlow to-violetGlow text-obsidian font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-95 transition cursor-pointer">
+              <a id="download-btn" download="gujcet_photo.jpg" class="clay-btn-cyan w-full py-2.5 px-4 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span>Download Resized .JPG</span>
               </a>
@@ -688,14 +1000,14 @@
           <div class="text-xs text-slate-400">
             Fast Online Alternatives: <span class="font-mono text-cyanGlow">image.pi7.org/compress-image-to-50kb</span> • <span class="font-mono text-cyanGlow">imresizer.com</span>
           </div>
-          <button id="toggle-python" class="text-xs font-mono text-violetGlow hover:text-white flex items-center gap-1.5 cursor-pointer">
+          <button id="toggle-python" class="clay-btn-ghost px-3.5 py-2 text-xs font-mono text-violetGlow hover:text-white flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
             <span>Show Offline Python Pillow Script</span>
           </button>
         </div>
 
-        <div id="python-box" class="hidden mt-4 relative bg-[#03050a] border border-white/10 rounded-xl p-4">
-          <button id="copy-python" class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-cyanGlow hover:text-obsidian text-xs font-mono transition flex items-center gap-1.5 cursor-pointer">
+        <div id="python-box" class="hidden mt-4 relative clay-well rounded-2xl p-4">
+          <button id="copy-python" class="clay-btn-ghost absolute top-3 right-3 px-3 py-1.5 hover:text-cyanGlow text-xs font-mono transition flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="copy" class="w-3.5 h-3.5"></i>
             <span>Copy</span>
           </button>
@@ -716,46 +1028,46 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     <section id="pattern" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">04 / Structure</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Exam Pattern &amp; Rules Breakdown</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Exam Pattern &amp; Rules Breakdown</h2>
         <p class="text-slate-400 mt-2">3-Hour Offline Pen &amp; Paper OMR Exam • 120 MCQs • 120 Marks.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
+      <div id="pattern-papers" class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
         <!-- Paper 1 -->
-        <div class="glass glass-hover tilt-card rounded-2xl p-6 border-cyanGlow/20">
+        <div id="paper-1-card" class="glass glass-hover tilt-card p-6 border-cyanGlow/20">
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-cyanGlow/15 text-cyanGlow">Paper 1</span>
+            <span class="clay-badge text-xs font-mono uppercase px-3 py-1 rounded-xl bg-cyanGlow/15 text-cyanGlow">Paper 1</span>
             <span class="font-mono text-xs text-slate-400">120 Minutes</span>
           </div>
           <h3 class="font-display text-2xl font-bold text-white">Physics + Chemistry</h3>
           <div class="grid grid-cols-2 gap-3 mt-5 font-mono">
-            <div class="bg-white/5 rounded-xl p-3.5">
+            <div class="clay-well p-3.5">
               <div class="text-xs text-slate-400">Physics</div>
-              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">0</span> Qs</div>
+              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">40</span> Qs</div>
             </div>
-            <div class="bg-white/5 rounded-xl p-3.5">
+            <div class="clay-well p-3.5">
               <div class="text-xs text-slate-400">Chemistry</div>
-              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">0</span> Qs</div>
+              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">40</span> Qs</div>
             </div>
           </div>
           <div class="mt-4 text-xs font-mono text-cyanGlow">Total: 80 Marks • 1.5 min / question</div>
         </div>
 
         <!-- Paper 2 -->
-        <div class="glass glass-hover tilt-card rounded-2xl p-6 border-violetGlow/20">
+        <div id="paper-2-card" class="glass glass-hover tilt-card p-6 border-violetGlow/20">
           <div class="flex items-center justify-between mb-4">
-            <span class="text-xs font-mono uppercase px-2.5 py-1 rounded-lg bg-violetGlow/15 text-violetGlow">Paper 2</span>
+            <span class="clay-badge text-xs font-mono uppercase px-3 py-1 rounded-xl bg-violetGlow/15 text-violetGlow">Paper 2</span>
             <span class="font-mono text-xs text-amberGlow">Tight Speed!</span>
           </div>
           <h3 class="font-display text-2xl font-bold text-white">Mathematics</h3>
           <div class="grid grid-cols-2 gap-3 mt-5 font-mono">
-            <div class="bg-white/5 rounded-xl p-3.5">
+            <div class="clay-well p-3.5">
               <div class="text-xs text-slate-400">Questions</div>
-              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">0</span> Qs</div>
+              <div class="text-2xl font-bold text-white mt-1"><span class="count-up" data-target="40">40</span> Qs</div>
             </div>
-            <div class="bg-white/5 rounded-xl p-3.5">
+            <div class="clay-well p-3.5">
               <div class="text-xs text-slate-400">Time Limit</div>
-              <div class="text-2xl font-bold text-amberGlow mt-1"><span class="count-up" data-target="60">0</span> Min</div>
+              <div class="text-2xl font-bold text-amberGlow mt-1"><span class="count-up" data-target="60">60</span> Min</div>
             </div>
           </div>
           <div class="mt-4 text-xs font-mono text-violetGlow">Total: 40 Marks • Pure speed &amp; accuracy test</div>
@@ -763,9 +1075,9 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       </div>
 
       <!-- 3 Highlight Rule Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="glass rounded-2xl p-5 flex items-start gap-3.5">
-          <div class="p-2.5 rounded-xl bg-emerald-400/15 text-emerald-400">
+      <div id="pattern-rules" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="pattern-rule-card glass p-5 flex items-start gap-3.5">
+          <div class="clay-icon p-3 bg-emerald-400/15 text-emerald-400">
             <i data-lucide="plus-circle" class="w-5 h-5"></i>
           </div>
           <div>
@@ -774,8 +1086,8 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           </div>
         </div>
 
-        <div class="glass rounded-2xl p-5 flex items-start gap-3.5 border-amberGlow/30">
-          <div class="p-2.5 rounded-xl bg-amberGlow/15 text-amberGlow">
+        <div class="pattern-rule-card glass p-5 flex items-start gap-3.5 border-amberGlow/30">
+          <div class="clay-icon p-3 bg-amberGlow/15 text-amberGlow">
             <i data-lucide="calculator" class="w-5 h-5"></i>
           </div>
           <div>
@@ -784,8 +1096,8 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           </div>
         </div>
 
-        <div class="glass rounded-2xl p-5 flex items-start gap-3.5">
-          <div class="p-2.5 rounded-xl bg-cyanGlow/15 text-cyanGlow">
+        <div class="pattern-rule-card glass p-5 flex items-start gap-3.5">
+          <div class="clay-icon p-3 bg-cyanGlow/15 text-cyanGlow">
             <i data-lucide="book-open" class="w-5 h-5"></i>
           </div>
           <div>
@@ -800,13 +1112,13 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     <section id="merit" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-violetGlow">05 / Most Important Rule</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Interactive 50:50 ACPC Merit Calculator</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Interactive 50:50 ACPC Merit Calculator</h2>
         <p class="text-slate-400 mt-2">Sirf GUJCET se rank nahi banti — 12th Board PCM Theory aur GUJCET dono ka 50–50% milta hai.</p>
       </div>
 
-      <div class="glass rounded-3xl p-6 sm:p-8 border-violetGlow/25">
+      <div class="glass p-6 sm:p-8 border-violetGlow/25">
         <!-- Formula Banner -->
-        <div class="bg-white/[0.03] border border-white/10 rounded-xl p-4 text-center font-mono text-xs sm:text-sm text-slate-200 mb-8">
+        <div class="clay-well p-4 text-center font-mono text-xs sm:text-sm text-slate-200 mb-8">
           Final Merit Score = (<span class="text-cyanGlow">0.5 × 12th PCM Theory %ile</span>) + (<span class="text-violetGlow">0.5 × GUJCET %ile</span>)
         </div>
 
@@ -841,7 +1153,7 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           </div>
 
           <!-- Live Gauge Output -->
-          <div class="lg:col-span-5 flex flex-col items-center justify-center bg-white/[0.02] border border-white/10 rounded-2xl p-6 text-center">
+          <div class="lg:col-span-5 clay-well rounded-3xl p-6 flex flex-col items-center justify-center text-center">
             <div class="relative w-40 h-40 flex items-center justify-center mb-3">
               <svg class="w-40 h-40 -rotate-90" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none" />
@@ -858,7 +1170,7 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
                 <span id="merit-score" class="font-mono text-3xl font-bold text-white">96.00</span>
               </div>
             </div>
-            <div id="merit-tier" class="text-xs font-mono px-3 py-1.5 rounded-full bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">
+            <div id="merit-tier" class="clay-badge text-xs font-mono px-3.5 py-1.5 rounded-full bg-cyanGlow/15 text-cyanGlow border border-cyanGlow/30">
               Target Tier: DA-IICT / Nirma / LDCE CSE
             </div>
           </div>
@@ -866,17 +1178,17 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
 
         <!-- 3 Crucial Rules -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 pt-8 border-t border-white/10">
-          <div class="bg-white/[0.03] rounded-xl p-4">
+          <div class="clay-tile p-4">
             <div class="text-xs font-mono text-cyanGlow mb-1">RULE 01</div>
             <h4 class="font-semibold text-white text-sm">Sirf PCM Theory Counts</h4>
             <p class="text-xs text-slate-400 mt-1">Practicals, English, ya CS ke marks merit mein bilkul count nahi hote.</p>
           </div>
-          <div class="bg-white/[0.03] rounded-xl p-4">
+          <div class="clay-tile p-4">
             <div class="text-xs font-mono text-violetGlow mb-1">RULE 02</div>
             <h4 class="font-semibold text-white text-sm">Percentile, Not Percentage</h4>
             <p class="text-xs text-slate-400 mt-1">Raw percentage nahi, balki relative percentile use hota hai.</p>
           </div>
-          <div class="bg-white/[0.03] rounded-xl p-4">
+          <div class="clay-tile p-4">
             <div class="text-xs font-mono text-amberGlow mb-1">RULE 03</div>
             <h4 class="font-semibold text-white text-sm">CBSE vs GSEB Balanced</h4>
             <p class="text-xs text-slate-400 mt-1">CBSE students ki percentile alag se calculate hoti hai taaki paper difficulty balance rahe.</p>
@@ -890,34 +1202,34 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">06 / Admissions</span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Top Colleges, Fees &amp; Safe Scores</h2>
+          <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Top Colleges, Fees &amp; Safe Scores</h2>
           <p class="text-slate-400 mt-2 text-sm">CSE/IT ke safe marks (assuming ~90%+ in 12th Board PCM).</p>
         </div>
 
         <!-- Filter Tabs -->
-        <div class="inline-flex glass p-1 rounded-xl self-start">
-          <button data-filter="all" class="college-filter px-4 py-2 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian transition cursor-pointer">All (8)</button>
-          <button data-filter="govt" class="college-filter px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Govt (ROI)</button>
-          <button data-filter="private" class="college-filter px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Private (Campus)</button>
+        <div class="inline-flex clay-well p-1.5 rounded-2xl self-start gap-1">
+          <button data-filter="all" class="college-filter clay-btn-cyan px-4 py-2 text-xs font-semibold cursor-pointer">All (8)</button>
+          <button data-filter="govt" class="college-filter px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Govt (ROI)</button>
+          <button data-filter="private" class="college-filter px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer">Private (Campus)</button>
         </div>
       </div>
 
       <!-- College Cards Grid -->
-      <div id="college-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div id="college-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
         <!-- Populated cleanly via JS -->
       </div>
 
       <!-- Core Branch Callout -->
-      <div class="glass rounded-xl p-4 border-amberGlow/25 flex items-center gap-3 mb-8 text-xs sm:text-sm text-slate-300">
+      <div class="glass p-4 border-amberGlow/25 flex items-center gap-3 mb-8 text-xs sm:text-sm text-slate-300">
         <i data-lucide="info" class="w-5 h-5 text-amberGlow shrink-0"></i>
         <span><strong>Core Branches Note:</strong> Mechanical, Electrical, aur Civil ke liye in CSE/IT scores se <strong>15–20 marks kam</strong> mein bhi admission aaram se mil jata hai.</span>
       </div>
 
       <!-- Campus Reality Check: Private vs Govt -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="glass rounded-2xl p-6 border-violetGlow/25">
+        <div class="glass p-6 border-violetGlow/25">
           <div class="flex items-center gap-2.5 mb-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-violetGlow"></span>
+            <span class="w-3 h-3 rounded-full bg-violetGlow clay-badge"></span>
             <h3 class="font-display text-lg font-bold text-white">Private Top Colleges (DA-IICT, Nirma, PDEU)</h3>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -925,9 +1237,9 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           </p>
         </div>
 
-        <div class="glass rounded-2xl p-6 border-emerald-400/25">
+        <div class="glass p-6 border-emerald-400/25">
           <div class="flex items-center gap-2.5 mb-3">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400 clay-badge"></span>
             <h3 class="font-display text-lg font-bold text-white">Govt Colleges (LDCE, MSU, VGEC, BVM)</h3>
           </div>
           <p class="text-sm text-slate-400 leading-relaxed">
@@ -941,29 +1253,29 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     <section id="reality" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-amberGlow">07 / Honest Take</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Is It Actually That Easy? (3 Real Catches)</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Is It Actually That Easy? (3 Real Catches)</h2>
         <p class="text-slate-400 mt-2">Paper JEE Main ke muqable kaafi easy hai — par asli game difficulty ka nahi, speed aur accuracy ka hai.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
-        <div class="glass glass-hover rounded-2xl p-6">
-          <div class="text-2xl font-mono font-bold text-amberGlow mb-3">01</div>
+        <div class="glass glass-hover p-6">
+          <div class="clay-icon inline-flex px-3 py-1.5 text-xl font-mono font-bold text-amberGlow bg-amberGlow/15 mb-4">01</div>
           <h3 class="font-display text-lg font-bold text-white mb-2">Easy Paper = Sky-High Cutoff</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
             Kyunki paper sabke liye easy hai, ek silly mistake ya OMR bubbling error seedha rank gira deti hai. Maths mein <strong>60 min mein 40 Qs</strong> pure speed game hai.
           </p>
         </div>
 
-        <div class="glass glass-hover rounded-2xl p-6">
-          <div class="text-2xl font-mono font-bold text-violetGlow mb-3">02</div>
+        <div class="glass glass-hover p-6">
+          <div class="clay-icon inline-flex px-3 py-1.5 text-xl font-mono font-bold text-violetGlow bg-violetGlow/15 mb-4">02</div>
           <h3 class="font-display text-lg font-bold text-white mb-2">The 50% Board Theory Trap</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
             GUJCET mein 110/120 laakar bhi agar 12th Board ke PCM theory mein percentile kam reh gayi, toh ACPC merit neeche aa jati hai.
           </p>
         </div>
 
-        <div class="glass glass-hover rounded-2xl p-6">
-          <div class="text-2xl font-mono font-bold text-cyanGlow mb-3">03</div>
+        <div class="glass glass-hover p-6">
+          <div class="clay-icon inline-flex px-3 py-1.5 text-xl font-mono font-bold text-cyanGlow bg-cyanGlow/15 mb-4">03</div>
           <h3 class="font-display text-lg font-bold text-white mb-2">Direct NCERT Textbook Lines</h3>
           <p class="text-sm text-slate-400 leading-relaxed">
             Chemistry aur kuch Physics theory mein seedha Class 12 NCERT ke facts aur direct formulas pooch lete hain — rattna aur revise karna zaroori hai.
@@ -972,9 +1284,9 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       </div>
 
       <!-- Bottom-line Verdict -->
-      <div class="glass rounded-2xl p-6 bg-gradient-to-r from-cyanGlow/10 via-violetGlow/10 to-transparent border-cyanGlow/30">
+      <div class="glass p-6 border-cyanGlow/30">
         <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div class="p-3 rounded-xl bg-cyanGlow/20 text-cyanGlow self-start">
+          <div class="clay-icon p-3.5 bg-cyanGlow/20 text-cyanGlow self-start">
             <i data-lucide="zap" class="w-6 h-6"></i>
           </div>
           <div>
@@ -991,16 +1303,16 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     <section id="arena" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-cyanGlow">08 / Competition Arena</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">GUJCET vs JEE Main vs JEE Advanced</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">GUJCET vs JEE Main vs JEE Advanced</h2>
         <p class="text-slate-400 mt-2">Top College + Top Branch (CSE/IT/Circuital) milne ki actual probability.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+      <div id="arena-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
         <!-- GUJCET -->
-        <div class="glass glass-hover rounded-2xl p-6 border-emerald-400/30">
+        <div class="arena-card glass glass-hover p-6 border-emerald-400/30">
           <div class="flex justify-between items-center mb-4">
             <h3 class="font-display text-xl font-bold text-white">GUJCET</h3>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-400">HIGH PROBABILITY</span>
+            <span class="clay-badge text-xs font-mono px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-400">HIGH PROBABILITY</span>
           </div>
           <div class="space-y-3 text-sm mb-5">
             <div class="flex justify-between"><span class="text-slate-400">PCM Applicants</span><span class="font-mono text-white">~55k – 60k</span></div>
@@ -1008,17 +1320,17 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
             <div class="flex justify-between"><span class="text-slate-400">Target Bracket</span><span class="font-mono text-emerald-400">Top 3% – 5%</span></div>
             <div class="flex justify-between"><span class="text-slate-400">Safe Rank</span><span class="font-mono text-white">&lt; 2,500</span></div>
           </div>
-          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-            <div class="prob-bar h-full w-0 bg-emerald-400 rounded-full" data-width="82%"></div>
+          <div class="clay-well w-full h-3 rounded-full overflow-hidden p-[2px]">
+            <div class="prob-bar h-full w-full origin-left bg-emerald-400 rounded-full" data-scale="0.82"></div>
           </div>
           <p class="text-xs text-slate-400 mt-3">JEE prep + 85–90%+ boards ke saath top 3–5% bahut realistic hai.</p>
         </div>
 
         <!-- JEE Main -->
-        <div class="glass glass-hover rounded-2xl p-6 border-cyanGlow/30">
+        <div class="arena-card glass glass-hover p-6 border-cyanGlow/30">
           <div class="flex justify-between items-center mb-4">
             <h3 class="font-display text-xl font-bold text-white">JEE Main</h3>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow">MODERATE</span>
+            <span class="clay-badge text-xs font-mono px-3 py-1 rounded-full bg-cyanGlow/15 text-cyanGlow">MODERATE</span>
           </div>
           <div class="space-y-3 text-sm mb-5">
             <div class="flex justify-between"><span class="text-slate-400">Applicants</span><span class="font-mono text-white">~14 – 15 Lakh</span></div>
@@ -1026,17 +1338,17 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
             <div class="flex justify-between"><span class="text-slate-400">Top NITs/IIITs</span><span class="font-mono text-white">98.5 – 99+ %ile</span></div>
             <div class="flex justify-between"><span class="text-slate-400">SVNIT Surat (HS)</span><span class="font-mono text-amberGlow">96.5 – 99%ile</span></div>
           </div>
-          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-            <div class="prob-bar h-full w-0 bg-cyanGlow rounded-full" data-width="45%"></div>
+          <div class="clay-well w-full h-3 rounded-full overflow-hidden p-[2px]">
+            <div class="prob-bar h-full w-full origin-left bg-cyanGlow rounded-full" data-scale="0.45"></div>
           </div>
           <p class="text-xs text-slate-400 mt-3">Gujarat Home State quota: SVNIT CSE ~99%ile; Elec/Mech/Chem 96.5–98%ile.</p>
         </div>
 
         <!-- JEE Advanced -->
-        <div class="glass glass-hover rounded-2xl p-6 border-violetGlow/30">
+        <div class="arena-card glass glass-hover p-6 border-violetGlow/30">
           <div class="flex justify-between items-center mb-4">
             <h3 class="font-display text-xl font-bold text-white">JEE Advanced</h3>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-violetGlow/15 text-violetGlow">ULTRA ELITE</span>
+            <span class="clay-badge text-xs font-mono px-3 py-1 rounded-full bg-violetGlow/15 text-violetGlow">ULTRA ELITE</span>
           </div>
           <div class="space-y-3 text-sm mb-5">
             <div class="flex justify-between"><span class="text-slate-400">Total Pool</span><span class="font-mono text-white">~14 Lakh</span></div>
@@ -1044,15 +1356,15 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
             <div class="flex justify-between"><span class="text-slate-400">Target Bracket</span><span class="font-mono text-violetGlow">Top 0.2% – 0.3%</span></div>
             <div class="flex justify-between"><span class="text-slate-400">Top IITs CSE/Circ</span><span class="font-mono text-white">AIR &lt; 4,000</span></div>
           </div>
-          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-            <div class="prob-bar h-full w-0 bg-violetGlow rounded-full" data-width="18%"></div>
+          <div class="clay-well w-full h-3 rounded-full overflow-hidden p-[2px]">
+            <div class="prob-bar h-full w-full origin-left bg-violetGlow rounded-full" data-scale="0.18"></div>
           </div>
           <p class="text-xs text-slate-400 mt-3">Ultimate goal — par backup hamesha ready rakhna smart hota hai.</p>
         </div>
       </div>
 
       <!-- Smart Strategy Card -->
-      <div class="glass rounded-2xl p-6 border-white/15">
+      <div class="glass p-6 border-white/15">
         <h4 class="font-display font-bold text-white flex items-center gap-2">
           <i data-lucide="compass" class="w-5 h-5 text-cyanGlow"></i>
           <span>Smart Strategy</span>
@@ -1067,28 +1379,34 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     <section id="tips" class="reveal-section">
       <div class="mb-10">
         <span class="text-xs font-mono uppercase tracking-widest text-amberGlow">09 / Hidden Gems</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">Pro Tips &amp; Things People Miss</h2>
+        <h2 class="split-heading font-display text-3xl sm:text-4xl font-bold text-white mt-2">Pro Tips &amp; Things People Miss</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="glass glass-hover rounded-2xl p-6 border-rose-500/20">
-          <i data-lucide="shield-alert" class="w-6 h-6 text-rose-400 mb-3"></i>
+        <div class="glass glass-hover p-6 border-rose-500/20">
+          <div class="clay-icon inline-flex p-3 bg-rose-500/15 text-rose-400 mb-4">
+            <i data-lucide="shield-alert" class="w-6 h-6"></i>
+          </div>
           <h3 class="font-display font-bold text-white text-lg">SVNIT Surat ≠ GUJCET</h3>
           <p class="text-sm text-slate-400 mt-2">
             NIT Surat mein admission GUJCET se <strong>nahi</strong> hota — sirf <strong>JEE Main (JoSAA)</strong> ke through hota hai.
           </p>
         </div>
 
-        <div class="glass glass-hover rounded-2xl p-6 border-emerald-400/20">
-          <i data-lucide="badge-indian-rupee" class="w-6 h-6 text-emerald-400 mb-3"></i>
+        <div class="glass glass-hover p-6 border-emerald-400/20">
+          <div class="clay-icon inline-flex p-3 bg-emerald-400/15 text-emerald-400 mb-4">
+            <i data-lucide="badge-indian-rupee" class="w-6 h-6"></i>
+          </div>
           <h3 class="font-display font-bold text-white text-lg">TFWS Quota (₹0 Tuition Fee)</h3>
           <p class="text-sm text-slate-400 mt-2">
             Agar family annual income <strong>₹8 Lakh se kam</strong> hai, toh Nirma ya PDEU jaise private colleges mein bhi tuition fee <strong>₹0</strong> ho sakti hai (high ACPC merit chahiye).
           </p>
         </div>
 
-        <div class="glass glass-hover rounded-2xl p-6 border-cyanGlow/20">
-          <i data-lucide="layers" class="w-6 h-6 text-cyanGlow mb-3"></i>
+        <div class="glass glass-hover p-6 border-cyanGlow/20">
+          <div class="clay-icon inline-flex p-3 bg-cyanGlow/15 text-cyanGlow mb-4">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
           <h3 class="font-display font-bold text-white text-lg">Strictly Class 12th Syllabus</h3>
           <p class="text-sm text-slate-400 mt-2">
             Class 11th ke topics revise karke time waste mat karna — GUJCET 100% Class 12th NCERT par based hota hai.
@@ -1103,177 +1421,586 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
   <footer class="border-t border-white/10 py-10 text-center text-xs font-mono text-slate-500">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <span>GUJCET 2027 Master Blueprint • Built for Speed, Clarity &amp; Zero Stress</span>
-      <button data-scroll-to="#hero" class="text-cyanGlow hover:underline cursor-pointer">↑ Back to Top</button>
+      <button data-scroll-to="#hero" class="clay-btn-ghost px-3.5 py-1.5 text-cyanGlow hover:text-white cursor-pointer">↑ Back to Top</button>
     </div>
   </footer>
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
     // 1. Initialize Lucide Icons
-    lucide.createIcons();
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
 
     // 2. Toast Utility (No alert())
+    let toastTimer = null;
     function showToast(message) {
       const toast = document.getElementById('toast');
       const msg = document.getElementById('toast-msg');
+      if (!toast || !msg) return;
       msg.textContent = message;
       toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-      setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
       }, 2800);
     }
 
-    // 3. Lenis Smooth Scroll + GSAP ScrollTrigger Sync
+    // 3. Register GSAP ScrollTrigger & Reduced-Motion Detection
     gsap.registerPlugin(ScrollTrigger);
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const progressEl = document.getElementById('reading-progress');
 
-    const lenis = new Lenis({
-      duration: 1.25,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+    function updateReadingProgress() {
+      if (!progressEl) return;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressEl.style.transform = `scaleX(${ratio})`;
+    }
 
-    lenis.on('scroll', (e) => {
-      ScrollTrigger.update();
-      // Update top reading progress bar
-      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = scrollHeight > 0 ? (e.scroll / scrollHeight) * 100 : 0;
-      document.getElementById('reading-progress').style.width = `${progress}%`;
-    });
+    // 4. Lenis Smooth Scroll (disabled when prefers-reduced-motion is active)
+    let lenis = null;
+    if (!prefersReducedMotion && window.Lenis) {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
 
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
+      lenis.on('scroll', () => {
+        ScrollTrigger.update();
+        updateReadingProgress();
+      });
 
-    // Smooth scroll links
+      gsap.ticker.add((time) => {
+        lenis.raf(time * 1000);
+      });
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      window.addEventListener('scroll', updateReadingProgress, { passive: true });
+    }
+    updateReadingProgress();
+
+    // Smooth scroll navigation links (synced with pinned sections)
     document.querySelectorAll('[data-scroll-to]').forEach((el) => {
       el.addEventListener('click', (e) => {
         e.preventDefault();
-        const target = el.getAttribute('data-scroll-to');
-        lenis.scrollTo(target, { offset: -90, duration: 1.3 });
+        const selector = el.getAttribute('data-scroll-to');
+        const target = document.querySelector(selector);
+        if (!target) return;
+
+        const isDesktopScrolly = document.body.classList.contains('scrolly-desktop');
+        const isPinnedSection = isDesktopScrolly && (selector === '#hero' || selector === '#timeline' || selector === '#pattern');
+        const offset = selector === '#hero' ? 0 : (isPinnedSection ? 0 : -90);
+
+        if (lenis) {
+          lenis.scrollTo(selector === '#hero' ? 0 : target, { offset, duration: 1.25 });
+        } else {
+          const top = selector === '#hero' ? 0 : target.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({ top, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
       });
     });
 
-    // 4. GSAP Choreographed Animations
-    // Hero entrance
-    gsap.from('.hero-stagger', {
-      y: 35,
-      opacity: 0,
-      duration: 0.9,
-      stagger: 0.12,
-      ease: 'power3.out',
-    });
-
-    // Ambient orb parallax
-    gsap.to('#orb-1', {
-      y: 180,
-      scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 }
-    });
-    gsap.to('#orb-2', {
-      y: -220,
-      scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.5 }
-    });
-
-    // Section reveals
-    document.querySelectorAll('.reveal-section').forEach((sec) => {
-      gsap.from(sec, {
-        y: 45,
-        opacity: 0,
-        duration: 0.85,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: sec,
-          start: 'top 84%',
-          once: true,
-        },
+    // 5. Split Headings into Masked Words for Slide-Up Reveals
+    function splitHeadingsIntoWords() {
+      document.querySelectorAll('.split-heading').forEach((heading) => {
+        if (heading.dataset.splitDone === 'true') return;
+        const originalText = heading.textContent.trim();
+        heading.setAttribute('aria-label', originalText);
+        const words = originalText.split(/\s+/);
+        heading.innerHTML = words
+          .map((w) => `<span class="word-mask" aria-hidden="true"><span class="word-inner">${w}</span></span>`)
+          .join(' ');
+        heading.dataset.splitDone = 'true';
       });
-    });
+    }
 
-    // Scroll-drawn Timeline Line
-    gsap.to('#timeline-progress', {
-      height: '100%',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '#timeline',
-        start: 'top 60%',
-        end: 'bottom 70%',
-        scrub: 0.6,
-      },
-    });
-
-    // Count-up numbers
-    document.querySelectorAll('.count-up').forEach((el) => {
-      const target = parseInt(el.getAttribute('data-target'), 10);
-      ScrollTrigger.create({
-        trigger: el,
-        start: 'top 85%',
-        once: true,
-        onEnter: () => {
-          gsap.to({ val: 0 }, {
-            val: target,
-            duration: 1.2,
-            ease: 'power2.out',
-            onUpdate: function () {
-              el.textContent = Math.round(this.targets()[0].val);
-            },
-          });
-        },
-      });
-    });
-
-    // Probability bars animation
-    document.querySelectorAll('.prob-bar').forEach((bar) => {
-      const width = bar.getAttribute('data-width');
-      ScrollTrigger.create({
-        trigger: bar,
-        start: 'top 88%',
-        once: true,
-        onEnter: () => {
-          gsap.to(bar, { width, duration: 1.1, ease: 'power3.out' });
-        },
-      });
-    });
-
-    // Side-Rail Active Section Tracking
-    const sections = ['hero', 'timeline', 'checklist', 'resizer', 'pattern', 'merit', 'colleges', 'reality', 'arena', 'tips'];
-    sections.forEach((id) => {
-      const sec = document.getElementById(id);
-      if (!sec) return;
-      ScrollTrigger.create({
-        trigger: sec,
-        start: 'top 45%',
-        end: 'bottom 45%',
-        onEnter: () => setActiveRail(id),
-        onEnterBack: () => setActiveRail(id),
-      });
-    });
+    // 6. Side-Rail Active Section Tracking (always synced with pinned spacers)
+    const sectionIds = ['hero', 'timeline', 'checklist', 'resizer', 'pattern', 'merit', 'colleges', 'reality', 'arena', 'tips'];
+    let railTriggers = [];
 
     function setActiveRail(id) {
       document.querySelectorAll('.rail-item').forEach((item) => {
         const active = item.getAttribute('data-section') === id;
         item.classList.toggle('active', active);
-        item.querySelector('.rail-dot').classList.toggle('active', active);
+        const dot = item.querySelector('.rail-dot');
+        if (dot) dot.classList.toggle('active', active);
       });
     }
 
-    // Subtle 3D Tilt on Cards (Desktop)
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-2px)`;
+    function initSideRailTriggers() {
+      railTriggers.forEach((st) => st.kill());
+      railTriggers = [];
+      sectionIds.forEach((id) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        const st = ScrollTrigger.create({
+          trigger: sec,
+          start: 'top 45%',
+          end: 'bottom 45%',
+          refreshPriority: -1,
+          onEnter: () => setActiveRail(id),
+          onEnterBack: () => setActiveRail(id),
+        });
+        railTriggers.push(st);
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    }
+
+    // 7. Interactive 50:50 ACPC Merit Calculator
+    const boardSlider = document.getElementById('board-slider');
+    const gujcetSlider = document.getElementById('gujcet-slider');
+    const boardVal = document.getElementById('board-val');
+    const gujcetVal = document.getElementById('gujcet-val');
+    const meritScoreEl = document.getElementById('merit-score');
+    const meritGauge = document.getElementById('merit-gauge');
+    const meritTier = document.getElementById('merit-tier');
+    const MERIT_DASH = 314.16;
+
+    let meritIntroTween = null;
+    let meritUserInteracted = false;
+
+    function getCurrentMeritScore() {
+      const b = parseFloat(boardSlider.value);
+      const g = parseFloat(gujcetSlider.value);
+      return 0.5 * b + 0.5 * g;
+    }
+
+    function applyMeritVisual(score) {
+      meritScoreEl.textContent = score.toFixed(2);
+      meritGauge.style.strokeDashoffset = MERIT_DASH - (score / 100) * MERIT_DASH;
+
+      if (score >= 97.5) {
+        meritTier.textContent = 'Target Tier: DA-IICT / Nirma / LDCE CSE (Top 1–2%)';
+      } else if (score >= 94) {
+        meritTier.textContent = 'Target Tier: Nirma / LDCE / DDU / MSU CSE-IT';
+      } else if (score >= 88) {
+        meritTier.textContent = 'Target Tier: PDEU / BVM / VGEC & Top Core Branches';
+      } else {
+        meritTier.textContent = 'Target Tier: Good State Govt / Private Core Branches';
+      }
+    }
+
+    function updateMerit(fromUser = false) {
+      if (fromUser) {
+        meritUserInteracted = true;
+        if (meritIntroTween) {
+          meritIntroTween.kill();
+          meritIntroTween = null;
+          meritGauge.style.transition = '';
+        }
+      }
+      const b = parseFloat(boardSlider.value);
+      const g = parseFloat(gujcetSlider.value);
+      boardVal.textContent = b.toFixed(1);
+      gujcetVal.textContent = g.toFixed(1);
+      applyMeritVisual(0.5 * b + 0.5 * g);
+    }
+
+    boardSlider.addEventListener('input', () => updateMerit(true));
+    gujcetSlider.addEventListener('input', () => updateMerit(true));
+    updateMerit(false);
+
+    // 8. Scrollytelling Choreography via gsap.matchMedia()
+    const mm = gsap.matchMedia();
+
+    function setupAtmosphereShift() {
+      const atmoTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: 'body',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.1,
+        },
       });
+      atmoTl
+        .to('#glow-cyan', { opacity: 0.12, duration: 0.35, ease: 'none' }, 0.25)
+        .to('#glow-violet', { opacity: 1, duration: 0.35, ease: 'none' }, 0.25)
+        .to('#glow-violet', { opacity: 0.18, duration: 0.35, ease: 'none' }, 0.62)
+        .to('#glow-amber', { opacity: 1, duration: 0.35, ease: 'none' }, 0.62);
+    }
+
+    function setupMeritGaugeEntrance() {
+      if (meritUserInteracted) return;
+      meritGauge.style.transition = 'none';
+      meritGauge.style.strokeDashoffset = MERIT_DASH;
+      meritScoreEl.textContent = '0.00';
+
+      ScrollTrigger.create({
+        trigger: '#merit',
+        start: 'top 78%',
+        once: true,
+        onEnter: () => {
+          if (meritUserInteracted) {
+            meritGauge.style.transition = '';
+            return;
+          }
+          const targetScore = getCurrentMeritScore();
+          const proxy = { val: 0 };
+          meritIntroTween = gsap.to(proxy, {
+            val: targetScore,
+            duration: 1.35,
+            ease: 'power3.out',
+            onUpdate: () => {
+              if (meritUserInteracted) return;
+              meritScoreEl.textContent = proxy.val.toFixed(2);
+              meritGauge.style.strokeDashoffset = MERIT_DASH - (proxy.val / 100) * MERIT_DASH;
+            },
+            onComplete: () => {
+              meritGauge.style.transition = '';
+              meritIntroTween = null;
+              applyMeritVisual(getCurrentMeritScore());
+            },
+          });
+        },
+      });
+    }
+
+    function setupHeadingReveals() {
+      splitHeadingsIntoWords();
+      document.querySelectorAll('.split-heading').forEach((heading) => {
+        const words = heading.querySelectorAll('.word-inner');
+        if (!words.length) return;
+        gsap.from(words, {
+          yPercent: 115,
+          opacity: 0,
+          duration: 0.7,
+          stagger: 0.045,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: heading,
+            start: 'top 86%',
+            once: true,
+          },
+        });
+      });
+    }
+
+    // === A. DESKTOP CINEMATIC SCROLLYTELLING (>= 768px & motion allowed) ===
+    mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      document.body.classList.add('scrolly-desktop');
+
+      gsap.from('.hero-stagger', {
+        y: 30,
+        opacity: 0,
+        duration: 0.85,
+        stagger: 0.1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+      });
+
+      const heroTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#hero',
+          start: 'top top',
+          end: '+=100%',
+          pin: true,
+          scrub: 0.65,
+          anticipatePin: 1,
+        },
+      });
+
+      heroTl
+        .to('#hero-scroll-cue', { opacity: 0, y: 18, duration: 0.25, ease: 'power1.out' }, 0)
+        .to('#hero-title-group', {
+          scale: 0.86,
+          y: -52,
+          opacity: 0,
+          filter: 'blur(10px)',
+          duration: 0.78,
+          ease: 'power2.inOut',
+        }, 0)
+        .to('#hero-countdowns', {
+          y: -115,
+          scale: 1.03,
+          duration: 0.85,
+          ease: 'power2.out',
+        }, 0.08);
+
+      gsap.to('#orb-1', {
+        y: 260,
+        x: 70,
+        scale: 1.15,
+        ease: 'none',
+        scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.2 },
+      });
+      gsap.to('#orb-2', {
+        y: -340,
+        x: -80,
+        scale: 0.92,
+        ease: 'none',
+        scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 1.6 },
+      });
+      gsap.to('#orb-3', {
+        y: -190,
+        x: 110,
+        scale: 1.12,
+        ease: 'none',
+        scrollTrigger: { trigger: 'body', start: 'top top', end: 'bottom bottom', scrub: 2.0 },
+      });
+
+      const tlViewport = document.getElementById('timeline-viewport');
+      const tlTrack = document.getElementById('timeline-cards');
+      const tlCards = Array.from(document.querySelectorAll('#timeline-cards .timeline-card'));
+      const tlProgressH = document.getElementById('timeline-progress-h');
+
+      function updateTimelineFocus(activeIdx) {
+        tlCards.forEach((card, i) => {
+          card.classList.toggle('tl-active', i === activeIdx);
+          card.classList.toggle('tl-past', i < activeIdx);
+          card.classList.toggle('tl-future', i > activeIdx);
+        });
+      }
+      updateTimelineFocus(0);
+
+      const getTimelineTravel = () => Math.max(0, tlTrack.scrollWidth - tlViewport.clientWidth);
+
+      const timelineTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#timeline',
+          start: 'top top',
+          end: () => `+=${Math.max(1400, getTimelineTravel() + 500)}`,
+          pin: true,
+          scrub: 0.75,
+          invalidateOnRefresh: true,
+          anticipatePin: 1,
+          onUpdate: (self) => {
+            const idx = Math.min(tlCards.length - 1, Math.round(self.progress * (tlCards.length - 1)));
+            updateTimelineFocus(idx);
+          },
+        },
+      });
+
+      timelineTl
+        .to(tlTrack, { x: () => -getTimelineTravel(), ease: 'none', duration: 1 }, 0)
+        .to(tlProgressH, { scaleX: 1, ease: 'none', duration: 1 }, 0);
+
+      const countEls = Array.from(document.querySelectorAll('#pattern .count-up'));
+      countEls.forEach((el) => { el.textContent = '0'; });
+
+      const patternTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#pattern',
+          start: 'top top',
+          end: '+=150%',
+          pin: true,
+          scrub: 0.7,
+          anticipatePin: 1,
+        },
+      });
+
+      patternTl
+        .from('#paper-1-card', { xPercent: -55, opacity: 0, rotateY: 8, duration: 0.42, ease: 'power3.out' }, 0)
+        .from('#paper-2-card', { xPercent: 55, opacity: 0, rotateY: -8, duration: 0.42, ease: 'power3.out' }, 0);
+
+      countEls.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        const counter = { val: 0 };
+        patternTl.to(counter, {
+          val: target,
+          duration: 0.48,
+          ease: 'power1.out',
+          onUpdate: () => {
+            el.textContent = Math.round(counter.val);
+          },
+        }, 0.14);
+      });
+
+      patternTl.from('.pattern-rule-card', {
+        y: 44,
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.38,
+        stagger: 0.12,
+        ease: 'power2.out',
+      }, 0.52);
+
+      setupMeritGaugeEntrance();
+
+      const arenaBars = Array.from(document.querySelectorAll('#arena .prob-bar'));
+      gsap.set(arenaBars, { scaleX: 0 });
+
+      const arenaTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#arena',
+          start: 'top 78%',
+          end: 'center 42%',
+          scrub: 0.75,
+        },
+      });
+
+      arenaTl.from('#arena .arena-card', {
+        y: 65,
+        opacity: 0,
+        rotateX: 12,
+        scale: 0.94,
+        transformOrigin: 'center bottom',
+        duration: 0.6,
+        stagger: 0.14,
+        ease: 'power2.out',
+      }, 0);
+
+      arenaBars.forEach((bar, i) => {
+        const targetScale = parseFloat(bar.getAttribute('data-scale')) || 0;
+        arenaTl.to(bar, {
+          scaleX: targetScale,
+          duration: 0.55,
+          ease: 'power2.out',
+        }, 0.25 + i * 0.1);
+      });
+
+      setupAtmosphereShift();
+      setupHeadingReveals();
+
+      ['#checklist', '#resizer', '#merit', '#colleges', '#reality', '#tips'].forEach((sel) => {
+        const sec = document.querySelector(sel);
+        if (!sec) return;
+        gsap.from(sec, {
+          y: 36,
+          opacity: 0,
+          duration: 0.75,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 85%',
+            once: true,
+          },
+        });
+      });
+
+      const tiltCleanups = [];
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        const onMove = (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(900px) rotateX(${-y * 6}deg) rotateY(${x * 6}deg) translateY(-4px)`;
+        };
+        const onLeave = () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        };
+        card.addEventListener('mousemove', onMove);
+        card.addEventListener('mouseleave', onLeave);
+        tiltCleanups.push(() => {
+          card.removeEventListener('mousemove', onMove);
+          card.removeEventListener('mouseleave', onLeave);
+          card.style.transform = '';
+        });
+      });
+
+      initSideRailTriggers();
+
+      return () => {
+        document.body.classList.remove('scrolly-desktop');
+        tlCards.forEach((c) => c.classList.remove('tl-active', 'tl-past', 'tl-future'));
+        tiltCleanups.forEach((fn) => fn());
+      };
     });
 
-    // 5. Live Dual Countdowns
+    // === B. MOBILE SIMPLIFIED EXPERIENCE (< 768px & motion allowed) ===
+    mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+      gsap.from('.hero-stagger', {
+        y: 22,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.to('#timeline-progress', {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#timeline',
+          start: 'top 70%',
+          end: 'bottom 75%',
+          scrub: 0.5,
+        },
+      });
+
+      document.querySelectorAll('.reveal-section').forEach((sec) => {
+        gsap.from(sec, {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: sec,
+            start: 'top 88%',
+            once: true,
+          },
+        });
+      });
+
+      document.querySelectorAll('#pattern .count-up').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        el.textContent = '0';
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 88%',
+          once: true,
+          onEnter: () => {
+            const proxy = { val: 0 };
+            gsap.to(proxy, {
+              val: target,
+              duration: 0.9,
+              ease: 'power2.out',
+              onUpdate: () => { el.textContent = Math.round(proxy.val); },
+            });
+          },
+        });
+      });
+
+      setupMeritGaugeEntrance();
+
+      document.querySelectorAll('#arena .prob-bar').forEach((bar) => {
+        const targetScale = parseFloat(bar.getAttribute('data-scale')) || 0;
+        gsap.set(bar, { scaleX: 0 });
+        ScrollTrigger.create({
+          trigger: bar,
+          start: 'top 90%',
+          once: true,
+          onEnter: () => {
+            gsap.to(bar, { scaleX: targetScale, duration: 0.9, ease: 'power2.out' });
+          },
+        });
+      });
+
+      setupAtmosphereShift();
+      setupHeadingReveals();
+      initSideRailTriggers();
+    });
+
+    // === C. PREFERS REDUCED MOTION ===
+    mm.add('(prefers-reduced-motion: reduce)', () => {
+      document.querySelectorAll('#pattern .count-up').forEach((el) => {
+        el.textContent = el.getAttribute('data-target');
+      });
+      document.querySelectorAll('#arena .prob-bar').forEach((bar) => {
+        const s = parseFloat(bar.getAttribute('data-scale')) || 0;
+        bar.style.transform = `scaleX(${s})`;
+      });
+      const tlProgressV = document.getElementById('timeline-progress');
+      if (tlProgressV) tlProgressV.style.transform = 'scaleY(1)';
+      applyMeritVisual(getCurrentMeritScore());
+      initSideRailTriggers();
+    });
+
+    function safeRefreshScrollTrigger() {
+      ScrollTrigger.refresh();
+      updateReadingProgress();
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(safeRefreshScrollTrigger);
+    }
+    window.addEventListener('load', safeRefreshScrollTrigger);
+
+    // 9. Live Dual Countdowns
     function updateCountdown(containerId, targetDateStr) {
       const target = new Date(targetDateStr).getTime();
       const now = Date.now();
@@ -1299,7 +2026,7 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     tickCountdowns();
     setInterval(tickCountdowns, 1000);
 
-    // 6. Interactive Checklist (localStorage)
+    // 10. Interactive Checklist (localStorage)
     const checkboxes = document.querySelectorAll('#essentials-list input[type="checkbox"]');
     const ring = document.getElementById('checklist-ring');
     const countLabel = document.getElementById('checklist-count');
@@ -1317,7 +2044,6 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       ring.style.strokeDashoffset = circumference - (checked / checkboxes.length) * circumference;
     }
 
-    // Load saved checklist
     try {
       const saved = JSON.parse(localStorage.getItem('gujcet2027_checklist') || '{}');
       checkboxes.forEach((cb) => {
@@ -1333,18 +2059,19 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       showToast('Checklist reset');
     });
 
-    // 7. Accordion Logic
+    // 11. Accordion Logic
     document.querySelectorAll('.accordion-trigger').forEach((btn) => {
       btn.addEventListener('click', () => {
         const item = btn.closest('.accordion-item');
         const isOpen = item.classList.contains('open');
         document.querySelectorAll('.accordion-item').forEach((i) => i.classList.remove('open'));
         if (!isOpen) item.classList.add('open');
+        setTimeout(safeRefreshScrollTrigger, 380);
       });
     });
 
-    // 8. Built-in HTML5 Canvas Photo & Signature Resizer (5-50 KB)
-    let currentPreset = 'photo'; // photo: 300x380, sign: 300x120
+    // 12. Built-in HTML5 Canvas Photo & Signature Resizer (5-50 KB)
+    let currentPreset = 'photo';
     let loadedImage = null;
 
     const presetPhotoBtn = document.getElementById('preset-photo');
@@ -1362,12 +2089,12 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     function setPreset(type) {
       currentPreset = type;
       if (type === 'photo') {
-        presetPhotoBtn.className = 'flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-cyanGlow text-obsidian font-semibold transition cursor-pointer';
-        presetSignBtn.className = 'flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer';
+        presetPhotoBtn.className = 'clay-btn-cyan flex-1 py-2.5 px-4 font-semibold text-sm cursor-pointer';
+        presetSignBtn.className = 'clay-btn-ghost flex-1 py-2.5 px-4 font-medium text-sm text-slate-300 hover:text-white cursor-pointer';
         downloadBtn.download = 'gujcet_photo.jpg';
       } else {
-        presetSignBtn.className = 'flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-violetGlow text-obsidian font-semibold transition cursor-pointer';
-        presetPhotoBtn.className = 'flex-1 py-2.5 px-4 rounded-xl font-medium text-sm bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer';
+        presetSignBtn.className = 'clay-btn-violet flex-1 py-2.5 px-4 font-semibold text-sm cursor-pointer';
+        presetPhotoBtn.className = 'clay-btn-ghost flex-1 py-2.5 px-4 font-medium text-sm text-slate-300 hover:text-white cursor-pointer';
         downloadBtn.download = 'gujcet_signature.jpg';
       }
       if (loadedImage) processImage();
@@ -1403,6 +2130,7 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           loadedImage = img;
           processImage();
           showToast('Image compressed offline!');
+          setTimeout(safeRefreshScrollTrigger, 120);
         };
         img.src = ev.target.result;
       };
@@ -1439,8 +2167,8 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
       const valid = byteSize >= 5120 && byteSize <= 51200;
       outputKb.textContent = `${kb} KB ${valid ? '✓ Valid' : '(Adjust Quality)'}`;
       outputKb.className = valid
-        ? 'font-mono text-sm font-bold px-2.5 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-        : 'font-mono text-sm font-bold px-2.5 py-0.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        ? 'clay-badge font-mono text-sm font-bold px-3 py-0.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+        : 'clay-badge font-mono text-sm font-bold px-3 py-0.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30';
     }
 
     qualitySlider.addEventListener('input', () => {
@@ -1451,56 +2179,29 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     // Python script toggle & copy
     document.getElementById('toggle-python').addEventListener('click', () => {
       document.getElementById('python-box').classList.toggle('hidden');
+      setTimeout(safeRefreshScrollTrigger, 80);
     });
 
     document.getElementById('copy-python').addEventListener('click', () => {
       const code = document.getElementById('python-code').textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('Python script copied to clipboard!')).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    });
+
+    function fallbackCopy(text) {
       const ta = document.createElement('textarea');
-      ta.value = code;
+      ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
       showToast('Python script copied to clipboard!');
-    });
-
-    // 9. Interactive 50:50 ACPC Merit Calculator
-    const boardSlider = document.getElementById('board-slider');
-    const gujcetSlider = document.getElementById('gujcet-slider');
-    const boardVal = document.getElementById('board-val');
-    const gujcetVal = document.getElementById('gujcet-val');
-    const meritScoreEl = document.getElementById('merit-score');
-    const meritGauge = document.getElementById('merit-gauge');
-    const meritTier = document.getElementById('merit-tier');
-
-    function updateMerit() {
-      const b = parseFloat(boardSlider.value);
-      const g = parseFloat(gujcetSlider.value);
-      const score = 0.5 * b + 0.5 * g;
-
-      boardVal.textContent = b.toFixed(1);
-      gujcetVal.textContent = g.toFixed(1);
-      meritScoreEl.textContent = score.toFixed(2);
-
-      const dash = 314.16;
-      meritGauge.style.strokeDashoffset = dash - (score / 100) * dash;
-
-      if (score >= 97.5) {
-        meritTier.textContent = 'Target Tier: DA-IICT / Nirma / LDCE CSE (Top 1–2%)';
-      } else if (score >= 94) {
-        meritTier.textContent = 'Target Tier: Nirma / LDCE / DDU / MSU CSE-IT';
-      } else if (score >= 88) {
-        meritTier.textContent = 'Target Tier: PDEU / BVM / VGEC & Top Core Branches';
-      } else {
-        meritTier.textContent = 'Target Tier: Good State Govt / Private Core Branches';
-      }
     }
 
-    boardSlider.addEventListener('input', updateMerit);
-    gujcetSlider.addEventListener('input', updateMerit);
-    updateMerit();
-
-    // 10. Top Colleges Explorer Data & Filter
+    // 13. Top Colleges Explorer Data & Filter
     const colleges = [
       { name: 'DA-IICT', city: 'Gandhinagar', type: 'private', typeLabel: 'Private', fee: '₹2.8 – 3.0L / yr', safe: '105 – 115+', pkg: 'Avg ₹10–16 LPA (Top ₹40–80L+)' },
       { name: 'Nirma University', city: 'Ahmedabad', type: 'private', typeLabel: 'Private', fee: '₹2.4 – 2.6L / yr', safe: '95 – 105+', pkg: 'Avg ₹10–16 LPA' },
@@ -1522,11 +2223,11 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
           : 'bg-violetGlow/15 text-violetGlow border-violetGlow/30';
 
         const card = document.createElement('div');
-        card.className = 'glass glass-hover rounded-2xl p-5 flex flex-col justify-between';
+        card.className = 'glass glass-hover p-5 flex flex-col justify-between';
         card.innerHTML = `
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-mono px-2 py-0.5 rounded-md border ${badgeClass}">${c.typeLabel}</span>
+              <span class="clay-badge text-[11px] font-mono px-2.5 py-0.5 rounded-lg border ${badgeClass}">${c.typeLabel}</span>
               <span class="text-xs text-slate-400">${c.city}</span>
             </div>
             <h3 class="font-display font-bold text-white text-lg">${c.name}</h3>
@@ -1546,10 +2247,11 @@ resize_for_gujcet("sign.jpg", "gujcet_sign.jpg", size=(300, 120), quality=70)</p
     document.querySelectorAll('.college-filter').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.college-filter').forEach((b) => {
-          b.className = 'college-filter px-4 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          b.className = 'college-filter px-4 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white transition cursor-pointer';
         });
-        btn.className = 'college-filter px-4 py-2 rounded-lg text-xs font-semibold bg-cyanGlow text-obsidian transition cursor-pointer';
+        btn.className = 'college-filter clay-btn-cyan px-4 py-2 text-xs font-semibold cursor-pointer';
         renderColleges(btn.dataset.filter);
+        setTimeout(safeRefreshScrollTrigger, 80);
       });
     });
   </script>
